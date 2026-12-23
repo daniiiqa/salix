@@ -1,0 +1,114 @@
+/* Todo es una sola escena: el sauce ocupa la pantalla y las palabras están
+   hechas de la misma letra que él. */
+:root {
+  --noche: #000;
+  --hueso: #ddd6cc;
+  --niebla: #8b93a3;
+  --luz: #f0b95a;
+  --agua: #1d3d4a;
+  --letra: sauce, ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: var(--noche); }
+body { color: var(--hueso); font: 16px/1.65 var(--letra); overflow: hidden; }
+
+#sauce {
+  position: fixed; top: 0; left: 50%;
+  width: min(100vw, 62lvh); height: 100lvh;
+  transform: translateX(-50%);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  cursor: crosshair;
+}
+@media (min-aspect-ratio: 62/100) {
+  /* en pantallas anchas, las orillas se pierden en lo oscuro */
+  #sauce { mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent); }
+}
+
+#guia {
+  position: fixed; left: 0; right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 5svh);
+  height: 6.5rem;
+  display: flex; flex-direction: column; align-items: center; gap: .4rem;
+  padding: 0 24px; text-align: center; pointer-events: none;
+}
+#dice {
+  margin: 0; min-height: 1.65em; font-size: 1.15rem;
+  text-shadow: 0 0 14px var(--noche), 0 0 5px var(--noche), 0 0 2px var(--noche);
+  white-space: pre-line;
+}
+#guia button { pointer-events: auto; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+#ayuda { min-height: 48px; padding: 0 16px; color: var(--luz); text-shadow: 0 0 8px var(--noche); }
+#ayuda::before { content: "[ "; } #ayuda::after { content: " ]"; }
+:focus-visible { outline: 2px solid var(--luz); outline-offset: 3px; }
+
+/* ── el final: las palabras suben por encima del agua ── */
+[data-escena="final"] { overflow: auto; }
+[data-escena="final"] #sauce { touch-action: pan-y; }
+[data-escena="final"] #guia{ display: none; }
+#final { position: relative; z-index: 1; pointer-events: none; }
+#final > section, #final > .otra { pointer-events: auto; }
+.hueco { height: 66svh; }
+#final > section {
+  max-width: 34rem; margin: 0 auto; padding: 0 24px 3.2rem;
+}
+#final::before {
+  content: ""; position: absolute; inset: 40svh 0 0; z-index: -1;
+  background: linear-gradient(to bottom, transparent, rgb(0 0 0 / .72) 26svh, rgb(0 0 0 / .9) 60svh);
+}
+h1 { font: 400 2.5rem/1.1 var(--letra); letter-spacing: -.03em; margin: 0 0 1rem; color: var(--luz); }
+p { margin: 0 0 .8rem; text-wrap: pretty; }
+.carta p { font-size: 1.15rem; }
+.lleva p, #final > section > p { color: #b3aca4; }
+.carta p, .carta h1 { text-align: center; }
+#final > .carta p { color: var(--hueso); }
+.lleva p:last-child { margin: 0; }
+.bajar {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 72px; margin: 0 0 1.6rem; color: var(--luz); font-size: 1.45rem; text-decoration: none;
+  text-shadow: 0 0 22px rgb(240 185 90 / .75);
+  animation: late 3.2s ease-in-out infinite;
+}
+.bajar::before { content: "~*  "; white-space: pre; } .bajar::after { content: "  *~"; white-space: pre; }
+.bajar:active { color: #ffe0a6; }
+@keyframes late { 50% { text-shadow: 0 0 34px rgb(240 185 90 / 1), 0 0 8px rgb(240 185 90 / .6); } }
+@media (prefers-reduced-motion: reduce) { .bajar { animation: none; } }
+.estilos { display: flex; flex-wrap: wrap; margin: 0 -12px; }
+.estilos button { min-height: 48px; padding: 0 12px; color: var(--niebla); }
+.estilos button[aria-pressed="true"] { color: var(--luz); text-shadow: 0 0 14px rgb(240 185 90 / .7); }
+.otra { display: block; margin: 0 auto; min-height: 48px; padding: 0 24px calc(env(safe-area-inset-bottom, 0px) + 2.5rem); color: var(--niebla); text-decoration: underline; text-underline-offset: .3em; }
+body.quieto { background: var(--noche) url(cartel.jpg) top center / auto 100lvh no-repeat fixed; } body.quieto #sauce { display: none; }
+
+/* ── el principio: una página de error cualquiera, hasta que se le caen las letras ── */
+#error {
+  position: fixed; inset: 0; z-index: 5; overflow: hidden;
+  background: #fff; color: #3c4043; font: 16px/1.5 system-ui, Roboto, sans-serif;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  transition: background-color 5s ease-in, color 4s ease-in;
+}
+.visto #error { display: none; }
+.cosa { max-width: 30rem; margin: 0 auto; padding: 22svh 28px 0; }
+#error h1 { font: 500 1.5rem/1.3 system-ui, Roboto, sans-serif; letter-spacing: 0; color: inherit; margin: 0 0 1rem; }
+#error p { margin: 0 0 1rem; text-wrap: wrap; }
+#error .codigo { color: #80868b; font-size: .85rem; transition: color 4s ease-in; }
+#error i { font-style: normal; }
+#error .palabra { display: inline-block; white-space: nowrap; }
+#error .letra { display: inline-block; will-change: transform; }
+#error.noche { background: transparent; color: #b98a45; }
+#error.noche .codigo { color: #b98a45; }
+#error .semilla { transition: color 3.5s, text-shadow 3.5s; }
+#error.noche .semilla { color: #ffc261; text-shadow: 0 0 18px #f0b95a, 0 0 50px #f0b95a; }
+[data-escena="espera"] #guia { visibility: hidden; }
+
+#foto { padding: 0; max-width: none; height: 100svh; display: grid; place-items: center; }
+.borrosa { position: relative; overflow: hidden; width: min(100vw, 72svh); aspect-ratio: 4 / 5; background: #14141c; }
+.borrosa::before { content: ""; position: absolute; inset: -14%; background: url(borrosa.jpg) center / cover; animation: aclara 5s steps(5) forwards; }
+@keyframes aclara { from { filter: blur(34px); } to { filter: blur(13px); } }
+.borrosa span { position: absolute; top: 50%; left: 50%; width: 38px; height: 38px; margin: -19px; border: 3px solid rgb(255 255 255 / .28); border-top-color: #fff; border-radius: 50%; animation: gira .9s linear infinite; }
+@keyframes gira { to { transform: rotate(1turn); } }
+/* (solo el brillo: el color lo heredan, igual que las demás) */
+#error .letra:not(.semilla) { transition: text-shadow .6s; }
+#error.noche .firma { text-shadow: 0 0 2px rgb(255 205 125 / .75), 0 0 10px rgb(240 185 90 / .7); }
+#error .dato { font-size: 1rem; margin-bottom: .4rem; }
