@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- (el título, la vista previa del enlace y el icono no dicen nada: es sorpresa) -->
+<title>Imagen</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="IMG_4127.jpg">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://daniiiqa.github.io/salix/previa.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="800">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:,">
+<script>
+  // quien ya lo plantó entra directo al sauce (con ?otra, desde el principio)
+  try { if (!location.search.includes("otra")) if (localStorage.getItem("sauce") === "plantado" || location.hash === "#final") document.documentElement.classList.add("visto"); } catch (e) {}
+</script>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-escena="espera">
+
+<div id="error">
+  <div class="cosa" id="foto">
+    <div class="borrosa"><span></span></div>
+  </div>
+  <div class="cosa" id="fallo" hidden>
+    <h1>N<i>o</i> se pudo abrir la imagen</h1>
+    <p>Puede que ya no exista o que la hayan borrado. Inténtalo otra vez en un momento.</p>
+    <p class="codigo">Volver a intentar</p>
+  </div>
+</div>
+
+<canvas id="sauce" aria-label="Un sauce llorón hecho de letras"></canvas>
+
+<div id="guia">
+  <p id="dice" aria-live="polite"></p>
+  <button id="ayuda" type="button" hidden></button>
+</div>
+
+<main id="final" hidden>
+  <div class="hueco"></div>
+
+  <!-- ══════════ TU MENSAJE: cambia lo que va entre <p> y </p> ══════════ -->
+  <section class="carta">
+    <h1>Es tuyo.</h1>
+    <p>Hice estos fondos para tiii</p>
+    <p>Nuestra hija también viene con el arbolito OwO</p>
+  </section>
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+
+  <section class="lleva">
+    <a class="bajar" id="bajar" href="https://github.com/daniiiqa/salix/releases/latest/download/salix.apk">llevármelo</a>
+    <p id="nota">Cuando se termine de descargar, ábrelo. Tu teléfono va a preguntar si confías; dile que sí, lo hice yo.</p>
+    <p>Ya adentro, escoge el que más te guste y pícale en «usar este».</p>
+  </section>
+
+  <section>
+    <p>También puede verse así:</p>
+    <div class="estilos" id="estilos" role="group" aria-label="Otras formas del sauce">
+      <button type="button" data-p="2" aria-pressed="true">bosque</button>
+      <button type="button" data-p="4" aria-pressed="false">astral</button>
+      <button type="button" data-p="1" aria-pressed="false">luna</button>
+      <button type="button" data-p="3" aria-pressed="false">grabado</button>
+    </div>
+  </section>
+
+  <button class="otra" id="otra" type="button">plantarlo otra vez</button>
+</main>
+
+<noscript><style>#final{display:block!important} #error{display:none!important}</style></noscript>
+<script type="module" src="sauce.js"></script>
+</body>
+</html>
